@@ -1,0 +1,19 @@
+git config --global user.name "sairamtony"
+git config --global user.email "sairam123@gmail.com.com"
+
+# initialize the repo (if not already)
+git init
+
+# create a helpful .gitignore so terraform state and local files aren't pushed
+cat > .gitignore <<EOF
+/.terraform
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+/.idea
+*.log
+EOF
+
+# add files and commit
+git add .
+git commit -m "TFCICD"
